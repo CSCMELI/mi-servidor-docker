@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  webserver:
+    # Construye la imagen usando el Dockerfile en el directorio actual (.).
+    build: .
+    container_name: mi-web-nginx-prod
+    ports:
+      # Mapeo de puertos: <Puerto de tu Laptop>:<Puerto del Contenedor>
+      - "8080:80"
+    restart: always # Asegura que si el servidor falla, se reinicia automáticamente.
